@@ -1,0 +1,64 @@
+@font-face {
+    font-family: 'BattleFont';
+    src: url('fuentes/premier-2019.otf') format('truetype');
+}
+
+body{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("../assets/menu background.png") no-repeat center center;
+    background-size: cover;
+    text-align: center;
+}
+
+.menu{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+h1 {
+    font-family: 'BattleFont';
+    font-size: 80px;
+    color: #B65C31;
+    margin: 0;
+    line-height: 0.9;
+    text-shadow: 3px 3px 0 #762B12;
+}
+
+.btn-principal {
+    width: 400px;
+    height: 70px;
+    font-size: 24px;
+}
+
+.botones-secundarios {
+    display: flex;
+    width: 400px;
+    gap: 15px;
+}
+
+.botones-secundarios button {
+    flex: 1;
+    height: 60px;
+    font-size: 18px;
+}
+
+button{
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'BattleFont';
+    color: #B65C31;
+    background: #762B12;
+}
+
+button:hover{
+    background: #B65C31;
+    color: #762B12;
+    transform: scale(1.08);
+}

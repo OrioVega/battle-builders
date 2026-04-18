@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+ <html lang="es">
+
+     <head>
+         <title>BATTLE BUILDERS</title>
+         <link rel="stylesheet" href="css/menu.css">
+     </head>
+
+     <body>
+
+         <audio id="musica" autoplay loop>
+             <source src="musica/gadget-room.mp3" type="audio/mpeg">
+         </audio>
+
+         <div class="menu">
+             <h1>BATTLE<br>BUILDERS</h1>
+             <br>
+             <button class="btn-principal" onclick="location.href='juego.html'">Jugar</button>
+             
+             <div class="botones-secundarios">
+                 <button onclick="location.href='configuracion.html'">Configuración</button>
+                 <button onclick="location.href='puntuaciones.html'">Puntuaciones</button>
+                </div>
+         </div>
+         
+         <script>
+             const musica = document.getElementById("musica");
+             let volumenGuardado = localStorage.getItem("volumen");
+             
+             if(volumenGuardado !== null){
+                 musica.volume = volumenGuardado;
+                } 
+             else {
+                 musica.volume = 0.4;
+                }
+            
+             document.addEventListener("click", function iniciarMusica() {
+                 musica.play();
+                 document.removeEventListener("click", iniciarMusica);
+                });
+         </script>
+
+     </body>
+
+</html>

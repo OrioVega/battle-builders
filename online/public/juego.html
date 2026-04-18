@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Juego - BATTLE BUILDERS</title>
+    <link rel="stylesheet" href="css/juego.css">
+</head>
+
+<body>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="js/game.js"></script>
+
+<audio id="musica" autoplay loop>
+    <source src="musica/Santiago Swing (Beach Mix).mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="hud">
+
+    <div class="player player1">
+        <h2>Jugador 1</h2>
+        <div id="view1" class="gameView"></div>
+        <br>
+        <br>
+        <br>
+        <br>
+        <p class="score">Puntuacion:</p>
+    </div>
+
+    <div class="player player2">
+        <h2>Jugador 2</h2>
+        <div id="view2" class="gameView"></div>
+        <br>
+        <br>
+        <br>
+        <br>
+        <p class="score">Puntuacion:</p>
+    </div>
+
+</div>
+
+
+<div id="pauseMenu" class="pause-overlay">
+
+    <div class="pause-box">
+
+        <h1>Pausa</h1>
+
+        <label>Volumen</label>
+        <input type="range" id="pauseVolumen" min="0" max="100" step="10">
+
+        <div class="botones-pausa">
+            <button onclick="guardarPausa()">Guardar</button>
+            <button onclick="reanudarJuego()">Volver</button>
+            <button onclick="irMenu()">Menú</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<audio id="pauseSound">
+    <source src="musica/Pause.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="resumeSound">
+    <source src="musica/Resume.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+const musicaJuego = document.getElementById("musica");
+const pauseMenu = document.getElementById("pauseMenu");
+
+const pauseSound = document.getElementById("pauseSound");
+const resumeSound = document.getElementById("resumeSound");
+
+let pausado = false;
+
+
+window.addEventListener("load", () => {
+
+    let volumenGuardado = localStorage.getItem("volumen");
+    let dificultadGuardada = localStorage.getItem("dificultad");
+
+    if(volumenGuardado !== null){
+        document.getElementById("pauseVolumen").value = volumenGuardado;
+        musicaJuego.volume = volumenGuardado / 100;
+    }else{
+        musicaJuego.volume = 0.5;
+    }
+
+    if(dificultadGuardada !== null){
+        document.getElementById("pauseDificultad").value = dificultadGuardada;
+    }
+});
+
+
+document.addEventListener("click", function iniciarMusica(){
+    musicaJuego.play();
+    document.removeEventListener("click", iniciarMusica);
+});
+
+
+
+document.addEventListener("keydown", function(e){
+
+    if(e.key.toLowerCase() === "p"){
+
+        pausado = !pausado;
+
+        if(pausado){
+            abrirPausa();
+        }else{
+            reanudarJuego();
+        }
+    }
+});
+
+
+function abrirPausa(){
+    pauseMenu.style.display = "flex";
+    musicaJuego.pause();
+
+    pauseSound.currentTime = 0;
+    pauseSound.play();
+}
+
+
+function reanudarJuego(){
+    pauseMenu.style.display = "none";
+
+    resumeSound.currentTime = 0;
+    resumeSound.play();
+
+    musicaJuego.play();
+}
+
+
+
+function guardarPausa(){
+
+    const vol = document.getElementById("pauseVolumen").value;
+    const dif = document.getElementById("pauseDificultad").value;
+
+    localStorage.setItem("volumen", vol);
+    localStorage.setItem("dificultad", dif);
+
+    musicaJuego.volume = vol / 100;
+
+    alert("Configuración guardada :)");
+}
+
+
+
+function irMenu(){
+    window.location.href = "menu.html";
+}
+
+</script>
+
+</body>
+</html>

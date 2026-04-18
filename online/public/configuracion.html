@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+ <html lang="es">
+
+     <head>
+         <title>Configuración</title>
+         <link rel="stylesheet" href="css/configuracion.css">
+     </head>
+
+     <body>
+         <audio id="musicaConfig" autoplay loop>
+             <source src="musica/pizza-parlor.mp3" type="audio/mpeg">
+         </audio>
+
+         <div class="config">
+             <h1>Configuración</h1>
+             <br>
+             <br>
+             <label>Volumen: <span id="valorVolumen">50</span></label>
+             <input type="range" id="volumen" min="0" max="100" step="10">
+             <label>Dificultad</label>
+        
+             <select id="dificultad">
+                 <option value="facil">Fácil</option>
+                 <option value="normal">Normal</option>
+                 <option value="dificil">Difícil</option>
+             </select>
+
+             <br>
+             <br>
+             <br>
+             <div class="botones-config">
+                 <button onclick="guardar()">Guardar</button>
+                 <button onclick="location.href='menu.html'">Volver</button>
+             </div>
+         </div>
+         
+
+         <script>
+             const volumenInput = document.getElementById("volumen");
+             const dificultadSelect = document.getElementById("dificultad");
+             const valorVolumenTexto = document.getElementById("valorVolumen");
+             const musicaConfig = document.getElementById("musicaConfig");
+
+             window.onload = function() {
+                 let volumenGuardado = localStorage.getItem("volumen");
+                 let dificultadGuardada = localStorage.getItem("dificultad");
+
+                 if(volumenGuardado !== null){
+                     volumenInput.value = volumenGuardado;
+                     valorVolumenTexto.textContent = volumenGuardado;
+                     musicaConfig.volume = volumenGuardado / 100;
+                    } 
+                 else {
+                     volumenInput.value = 50;
+                     valorVolumenTexto.textContent = 50;
+                     musicaConfig.volume = 0.5;
+                    }
+
+                 if(dificultadGuardada !== null){
+                     dificultadSelect.value = dificultadGuardada;
+                    }
+                };
+             
+             document.addEventListener("click", function iniciarMusica(){
+                 musicaConfig.play();
+                 document.removeEventListener("click", iniciarMusica);
+                });
+
+             volumenInput.addEventListener("input", function(){
+                 valorVolumenTexto.textContent = volumenInput.value;
+                 musicaConfig.volume = volumenInput.value / 100;
+                });
+
+             function guardar(){
+                 localStorage.setItem("volumen", volumenInput.value);
+                 localStorage.setItem("dificultad", dificultadSelect.value);
+                 alert("La configuración ha sido guardada exitosamente :)");
+                }
+         </script>
+     </body>
+
+</html>

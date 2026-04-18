@@ -1,0 +1,114 @@
+@font-face {
+    font-family: 'BattleFont';
+    src: url('fuentes/premier-2019.otf') format('truetype');
+}
+
+body{
+    margin:0;
+    height: 100vh;
+    display: flex;  
+    justify-content: center; 
+    align-items: center; 
+    background: url("../assets/config background.jpg") no-repeat center center;
+    background-size: cover;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.config{
+    background-color: #0D0D0D;
+    padding: 30px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+h1 {
+    font-family: 'BattleFont';
+    font-size: 80px;
+    color: #989998;
+    margin: 0;
+    line-height: 0.9;
+    text-shadow: 3px 3px 0 #424243;
+}
+
+.botones-config{
+    display: flex;
+    gap: 15px;
+    width: 320px;
+}
+
+.botones-config button{
+    flex: 1;
+    margin: 0; /* elimina margen vertical automático */
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+    font-family: 'BattleFont';
+    font-size: 30px;
+    color: #989998;
+    background: #424243;
+}
+
+button:hover{
+    background: #989998;
+    color: #424243;
+    transform: scale(1.08);
+}
+
+input[type="range"] {
+    appearance: none;
+    width: 320px;
+    height: 8px;
+    background: #424243;
+    border-radius: 5px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    background: #989998;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-top: -7px;
+    transition: 0.3s;
+}
+
+select {
+    width: 320px;
+    padding: 12px 15px;
+    font-family: 'BattleFont';
+    font-size: 18px;
+    color: #989998;
+    background: #424243;
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    text-align: center;
+}
+
+select:hover {
+    background: #989998;
+    color: #424243;
+}
+
+label {
+    font-family: 'BattleFont';
+    font-size: 26px;
+    color: #989998;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 #424243;
+    display: block;
+    margin-bottom: 5px;
+}

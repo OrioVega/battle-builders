@@ -1,0 +1,129 @@
+@font-face {
+    font-family: 'BattleFont';
+    src: url('fuentes/premier-2019.otf') format('truetype');
+}
+
+body{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("../assets/punt background.jpg") no-repeat center center;
+    background-size: cover;
+    text-align: center;
+}
+
+.menu{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+h1 {
+    font-family: 'BattleFont';
+    font-size: 80px;
+    color: #B65C31;
+    margin: 0;
+    line-height: 0.9;
+    text-shadow: 3px 3px 0 #762B12;
+}
+
+.btn-principal {
+    width: 400px;
+    height: 70px;
+    font-size: 24px;
+}
+
+.botones-secundarios {
+    display: flex;
+    width: 400px;
+    gap: 15px;
+}
+
+.botones-secundarios button {
+    flex: 1;
+    height: 60px;
+    font-size: 18px;
+}
+
+button{
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'BattleFont';
+    color: #B65C31;
+    background: #762B12;
+}
+
+button:hover{
+    background: #B65C31;
+    color: #762B12;
+    transform: scale(1.08);
+}
+
+.tabla-puntuaciones {
+    width: 460px;
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(0,5,20,0.9), rgba(0,15,40,0.95));
+    border: 4px solid #3A8DFF;
+    border-radius: 18px;
+    box-shadow: 0 0 20px rgba(58,141,255,0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: 50px 1fr 110px;
+    align-items: center;
+    padding: 10px 15px;
+    font-family: 'BattleFont';
+    font-size: 22px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #071933, #030B18);
+    color: #9EC9FF;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.6),
+                0 4px 6px rgba(0,0,0,0.6);
+    transition: 0.25s;
+}
+
+.fila:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 15px rgba(120,180,255,0.8);
+}
+
+.encabezado {
+    background: linear-gradient(180deg, #3A8DFF, #1E5DBF);
+    color: #EAF3FF;
+    font-size: 24px;
+    box-shadow: 0 0 14px rgba(80,150,255,0.9);
+}
+
+.fila:nth-child(2) {
+    background: linear-gradient(145deg, #5DA9FF, #1E6FE8);
+    color: #EAF3FF;
+    box-shadow: 0 0 22px rgba(120,180,255,1);
+}
+
+.fila:nth-child(3) {
+    background: linear-gradient(145deg, #A9CFFF, #6D98E8);
+    color: #0A1A33;
+}
+
+.fila:nth-child(4) {
+    background: linear-gradient(145deg, #4F7EDB, #284F9E);
+    color: #EAF3FF;
+}
+
+.fila span:nth-child(1) {
+    text-align: center;
+    font-size: 26px;
+}
+
+.fila span:nth-child(3) {
+    text-align: right;
+    font-size: 24px;
+}
